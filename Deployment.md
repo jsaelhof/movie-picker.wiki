@@ -1,20 +1,20 @@
-### Deployment Notes
+## Deployment Notes
 
 Deployed with Vercel using Auth0 for login and MongoDB Atlas for the DB.
 
-#### Vercel
+### Vercel
 
 There are 3 environments, (development, preview, and production) on Vercel. Preview and Production both use a NODE_ENV of "production". I've set up environment variables. Some are shared and some are per-environment (See Environment Variables below).
 
-#### Auth0
+### Auth0
 
 There are 3 tenants on Auth0 to separate users for each environment.
 
-#### MongoDB Atlas
+### MongoDB Atlas
 
 There are two databases set up under one project on MongoDB Atlas. One for production and one for dev and preview environments.
 
-#### Environment Variables
+### Environment Variables
 
 AUTH0_SECRET was generated for each environmentby running 'openssl rand -hex 32' on the command line, according to the docs for @auth0/nextjs-auth0.
 
@@ -29,7 +29,7 @@ AUTH0_SECRET was generated for each environmentby running 'openssl rand -hex 32'
 | AUTH0_CLIENT_ID       | Get from Auth0 app settings                                        | Different per Auth0 tenant / env     |
 | AUTH0_CLIENT_SECRET   | Get from Auth0 app settings                                        | Different per Auth0 tenant / env     |
 
-##### Local Dev
+#### Local Dev
 
 .env.local should contain all environment variables
 
@@ -39,7 +39,7 @@ AUTH0_SECRET was generated for each environmentby running 'openssl rand -hex 32'
 
 ![image](https://user-images.githubusercontent.com/7939225/129831325-89d7e67e-89d7-468f-85e6-9be4feab0c43.png)
 
-##### Branch Previews on Vercel
+#### Branch Previews on Vercel
 
 .env.production should contain only AUTH0_BASE_URL with value specified.
 This is required to make Auth0 work on those previews and point back to the vercel-generated domain
@@ -51,7 +51,7 @@ This is required to make Auth0 work on those previews and point back to the verc
 ![image](https://user-images.githubusercontent.com/7939225/129831386-d5aede33-f0de-4ad2-97ba-59b1c22ee80a.png)
 
 
-##### Production on Vercel
+#### Production on Vercel
 
 .env.production should be overriden on vercel by defining AUTH0_BASE_URL there. This allows .env.production
 to define the value using vercel-genereated domains for preview branches while setting the "nice" Vercel domain for production.
