@@ -21,6 +21,7 @@ AUTH0_SECRET was generated for each environmentby running 'openssl rand -hex 32'
 | ENV VAR               | Desc                                                               | Notes                                |
 | --------------------- | ------------------------------------------------------------------ | ------------------------------------ |
 | OMDB_API_KEY          | API Key for OMDB                                                   | Shared across all env's              |
+| TMDB_API_KEY          | API Key for TMDB                                                   | Shared across all env's              |
 | MONGODB_URI           | DB connection string for development DB                            | Shared across all env's              |
 | MONGODB_DB            | DB name for dev DB                                                 | One DB for dev/preview, one for prod |
 | AUTH0_SECRET          | Auth0 secret generated with 'openssl rand -hex 32'                 | Different per env                    |
