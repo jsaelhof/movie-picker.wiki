@@ -23,7 +23,7 @@ AUTH0_SECRET was generated for each environmentby running 'openssl rand -hex 32'
 | OMDB_API_KEY          | API Key for OMDB                                                   | Shared across all env's              |
 | TMDB_API_KEY          | API Key for TMDB                                                   | Shared across all env's              |
 | MONGODB_URI           | DB connection string for development DB                            | Shared across all env's              |
-| MONGODB_DB            | DB name for dev DB                                                 | One DB for dev/preview, one for prod |
+| MONGODB_DB            | DB name to connect to                                              | One DB for dev/preview, one for prod |
 | AUTH0_SECRET          | Auth0 secret generated with 'openssl rand -hex 32'                 | Different per env                    |
 | AUTH0_BASE_URL        | Domain of app (ex: http://localhost:4000, https://some.domain.com) | Different per Vercel env             |
 | AUTH0_ISSUER_BASE_URL | The Auth0 application URL                                          | Different per Auth0 tenant / env     |
@@ -40,6 +40,7 @@ AUTH0_SECRET was generated for each environmentby running 'openssl rand -hex 32'
 
 ![image](https://user-images.githubusercontent.com/7939225/129831325-89d7e67e-89d7-468f-85e6-9be4feab0c43.png)
 
+
 #### Branch Previews on Vercel
 
 .env.production should contain only AUTH0_BASE_URL with value specified.
@@ -50,7 +51,6 @@ This is required to make Auth0 work on those previews and point back to the verc
 | AUTH0_BASE_URL | { VERCEL_URL } | .env.production |
 
 ![image](https://user-images.githubusercontent.com/7939225/129831386-d5aede33-f0de-4ad2-97ba-59b1c22ee80a.png)
-
 
 #### Production on Vercel
 
